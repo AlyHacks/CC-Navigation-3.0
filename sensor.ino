@@ -24,6 +24,7 @@ VL53L5CX_ResultsData results;
 
 int imageResolution = 0; 
 int imageWidth = 0;
+int minColumn = 0;
 
 uint8_t broadcastAddress1[] = {0xAC, 0x27, 0x6E, 0x7E, 0xA3, 0xA8};
 uint8_t broadcastAddress2[] = {0xAC, 0x27, 0x6E, 0xFA, 0xDB, 0xC8};
