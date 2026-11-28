@@ -173,7 +173,7 @@ void loop() {
       }
 
 
-        if (0 < minColumn < 4) {
+        if (0 <= minColumn < 3) {
           esp_err_t result = esp_now_send(broadcastAddress1, (uint8_t *)&minimum, sizeof(minimum));
         
         
@@ -182,7 +182,7 @@ void loop() {
         }
       }
         
-        else if (4 < minColumn < 8) {
+        else if (3 < minColumn <= 7) {
           esp_err_t result2 = esp_now_send(broadcastAddress2, (uint8_t *)&minimum, sizeof(minimum));
         
         if (result2 != ESP_OK) {
