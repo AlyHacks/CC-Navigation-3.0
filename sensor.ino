@@ -26,7 +26,7 @@ int imageResolution = 0;
 int imageWidth = 0;
 
 uint8_t broadcastAddress1[] = {0xAC, 0x27, 0x6E, 0x7E, 0xA3, 0xA8};
-uint8_t broadcastAddress2[] = {0xAC, 0x27, 0x6E, 0x7E, 0xA3, 0xA8};
+uint8_t broadcastAddress2[] = {0xAC, 0x27, 0x6E, 0xFA, 0xDB, 0xC8};
 
 esp_now_peer_info_t peerInfo;
 
@@ -181,13 +181,16 @@ void loop() {
         }
       }
         
-        else if (4 < minColumn < 8){
-        esp_err_t result2 = esp_now_send(broadcastAddress2, (uint8_t *)&minimum, sizeof(minimum));
+        else if (4 < minColumn < 8) {
+          esp_err_t result2 = esp_now_send(broadcastAddress2, (uint8_t *)&minimum, sizeof(minimum));
         
         if (result2 != ESP_OK) {
           Serial.println("Error sending the data to 2");
         }
 
+    }
+  }
+}
     }
   }
 }
