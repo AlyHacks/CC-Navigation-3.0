@@ -121,6 +121,8 @@ void loop() {
   //Poll sensor for new data
   if (sensor.isDataReady()) {
 
+    int minColumn = -1; 
+
     int minimum = 1000000; //fake value to be replaced in the minimum logic
     
     if (sensor.getRangingData(&results)) {
@@ -140,6 +142,8 @@ void loop() {
               minimum = distance;
               minColumn = x;
             }
+          }
+        }
             //Serial.print(millis());
             //Serial.print(" minimum=");
             //Serial.println(minimum);
@@ -163,7 +167,7 @@ void loop() {
         Serial.println();
 */
       
-      
+    /*
       for (int i = 0; i < imageResolution; i++) {
 
         if (results.target_status[i] == 5 && results.distance_mm[i] > 0) {
@@ -173,7 +177,7 @@ void loop() {
           }
         }
       }
-
+*/
 
         if (minColumn >= 0 && minColumn <= 3) {
           esp_err_t result = esp_now_send(broadcastAddress1, (uint8_t *)&minimum, sizeof(minimum));
@@ -191,9 +195,6 @@ void loop() {
           Serial.println("Error sending the data to 2");
         }
 
-    }
-  }
-}
     }
   }
 }
