@@ -66,6 +66,7 @@ void setup() {
   esp_now_register_send_cb(OnDataSent);
   
   // Register peer 1
+  memset(&peerInfo, 0, sizeof(peerInfo));
   memcpy(peerInfo.peer_addr, broadcastAddress1, 6);
   peerInfo.channel = 1;  
   peerInfo.encrypt = false;
@@ -75,6 +76,7 @@ void setup() {
     return;
   }
 //register peer 2
+  memset(&peerInfo, 0, sizeof(peerInfo));
   memcpy(peerInfo.peer_addr, broadcastAddress2, 6);
   peerInfo.channel = 1;
   peerInfo.encrypt = false;
@@ -173,7 +175,7 @@ void loop() {
       }
 
 
-        if (0 <= minColumn < 3) {
+        if (minColumn >= 0 && minColumn <= 3) {
           esp_err_t result = esp_now_send(broadcastAddress1, (uint8_t *)&minimum, sizeof(minimum));
         
         
@@ -182,7 +184,7 @@ void loop() {
         }
       }
         
-        else if (3 < minColumn <= 7) {
+        else if (minColumn >= 4 && minColumn <= 7) {
           esp_err_t result2 = esp_now_send(broadcastAddress2, (uint8_t *)&minimum, sizeof(minimum));
         
         if (result2 != ESP_OK) {
