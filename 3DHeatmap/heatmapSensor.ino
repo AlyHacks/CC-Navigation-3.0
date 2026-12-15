@@ -52,7 +52,7 @@ void loop() {
                 if (results.target_status[i] == 5 && results.distance_mm[i] > 0) {
                     Serial.print(results.distance_mm[i]);
                 } else {
-                    Serial.print("x");
+                    Serial.print("-1");
                 }
                 if (i < 63) Serial.print(",");
             }
