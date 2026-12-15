@@ -3,7 +3,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 from scipy.interpolate import griddata
 
-PORT = '/dev/cu.usbmodem1101'
+PORT = '/dev/cu.usbmodem101'
 BAUD = 115200
 MAX_RANGE_MM = 1200  # Clip distant background walls so nearby objects pop
 
