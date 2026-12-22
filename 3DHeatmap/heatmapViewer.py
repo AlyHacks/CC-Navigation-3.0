@@ -4,7 +4,7 @@ import matplotlib.pyplot as plt
 from scipy.interpolate import griddata
 import time
 
-PORT = '/dev/cu.usbmodem101'
+PORT = '/dev/cu.usbmodem1101'
 BAUD = 115200
 MAX_RANGE_MM = 1200
 
