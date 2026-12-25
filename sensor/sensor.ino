@@ -24,8 +24,10 @@ VL53L5CX_ResultsData results;
 
 int imageResolution = 0; 
 int imageWidth = 0;
+int minColumn = 0;
 
-uint8_t broadcastAddress[] = {0xAC, 0x27, 0x6E, 0x7E, 0xA3, 0xA8};
+uint8_t broadcastAddress1[] = {0xAC, 0x27, 0x6E, 0x7E, 0xA3, 0xA8};
+uint8_t broadcastAddress2[] = {0xAC, 0x27, 0x6E, 0xFA, 0xDB, 0xC8};
 
 esp_now_peer_info_t peerInfo;
 
@@ -63,15 +65,26 @@ void setup() {
   // get the status of Trasnmitted packet
   esp_now_register_send_cb(OnDataSent);
   
-  // Register peer
-  memcpy(peerInfo.peer_addr, broadcastAddress, 6);
+  // Register peer 1
+  memset(&peerInfo, 0, sizeof(peerInfo));
+  memcpy(peerInfo.peer_addr, broadcastAddress1, 6);
   peerInfo.channel = 1;  
   peerInfo.encrypt = false;
          
   if (esp_now_add_peer(&peerInfo) != ESP_OK){
-    Serial.println("Failed to add peer");
+    Serial.println("Failed to add peer 1");
     return;
   }
+//register peer 2
+  memset(&peerInfo, 0, sizeof(peerInfo));
+  memcpy(peerInfo.peer_addr, broadcastAddress2, 6);
+  peerInfo.channel = 1;
+  peerInfo.encrypt = false;
+  if (esp_now_add_peer(&peerInfo) != ESP_OK){
+    Serial.println("Failed to add peer 2");
+    return;
+  }
+
 
   Serial.println(sensor.getAddress());
 
@@ -108,6 +121,8 @@ void loop() {
   //Poll sensor for new data
   if (sensor.isDataReady()) {
 
+    int minColumn = -1; 
+
     int minimum = 1000000; //fake value to be replaced in the minimum logic
     
     if (sensor.getRangingData(&results)) {
@@ -115,7 +130,7 @@ void loop() {
       //The ST library returns the data transposed from zone mapping shown in datasheet
       //Pretty-print data with increasing y, decreasing x to reflect reality
 
-      /*
+      
         for (int y = 0 ; y <= imageWidth * (imageWidth - 1) ; y += imageWidth) {
           for (int x = imageWidth - 1 ; x >= 0 ; x--) {
 
@@ -125,11 +140,14 @@ void loop() {
 
             if (status == 5 && distance > 0 && distance < minimum) {
               minimum = distance;
+              minColumn = x;
             }
+          }
+        }
             //Serial.print(millis());
             //Serial.print(" minimum=");
             //Serial.println(minimum);
-
+/*
             if (distance < 200) {
               Serial.print(veryNear);
             } else if (distance < 400) {
@@ -147,26 +165,36 @@ void loop() {
 
         }
         Serial.println();
-
-        */
+*/
       
+    /*
       for (int i = 0; i < imageResolution; i++) {
 
         if (results.target_status[i] == 5 && results.distance_mm[i] > 0) {
           if (results.distance_mm[i] < minimum) {
             minimum = results.distance_mm[i];
+            
           }
         }
       }
+*/
 
-
-
-        // Send message via ESP-NOW
-        esp_err_t result = esp_now_send(broadcastAddress, (uint8_t *)&minimum, sizeof(minimum));
+        if (minColumn >= 0 && minColumn <= 3) {
+          esp_err_t result = esp_now_send(broadcastAddress1, (uint8_t *)&minimum, sizeof(minimum));
+        
         
         if (result != ESP_OK) {
-          Serial.println("Error sending the data");
+          Serial.println("Error sending the data to 1");
         }
+      }
+        
+        else if (minColumn >= 4 && minColumn <= 7) {
+          esp_err_t result2 = esp_now_send(broadcastAddress2, (uint8_t *)&minimum, sizeof(minimum));
+        
+        if (result2 != ESP_OK) {
+          Serial.println("Error sending the data to 2");
+        }
+
     }
   }
 }
